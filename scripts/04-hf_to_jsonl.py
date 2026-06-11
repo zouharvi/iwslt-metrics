@@ -1,7 +1,7 @@
 from datasets import load_dataset
 import json
 
-dataset = load_dataset("maikezu/iwslt2026-metrics-shared-train-dev", split="dev")
+dataset = load_dataset("maikezu/iwslt2026-metrics-shared-test", split="dev")
 
 with open("data/iwslt26/dev.jsonl", "w") as f:
     for line in dataset:

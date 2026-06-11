@@ -6,32 +6,14 @@ This repository contains data and all the wrangling, baseline and evaluation scr
 pip3 install -r requirements
 ```
 
-
-## Meta-evaluation
-
-To evaluate the output of automated metrics, pass a file with a score per each line in `-m` to the following script.
-The `-i` points to the JSONL file with `"score"` value in the dictionary.
+## Data
 
 ```bash
-python3 scripts/04-hf_to_jsonl.py # generate data/iwslt26/dev.jsonl
-python3 evaluation -i data/iwslt26/dev.jsonl -m data/output/iwslt26dev_*.jsonl
+python3 scripts/01-collect_wmt24.py
+python3 scripts/01-collect_wmt25.py
 ```
 
-The results for textual human transcript baselines (IWSLT26 dev) are:
-```
-SEGMENT-LEVEL
-      iwslt26dev_comet_partial: 11.6% | ende:11.3% enzh:12.0%
-              iwslt26dev_comet: 34.6% | ende:32.6% enzh:36.5%
-           iwslt26dev_speechqe: 29.2% | ende:26.6% enzh:31.8%
-  iwslt26dev_blaser_2_0_qe_s2t: 24.4% | ende:22.0% enzh:26.8%
-
-
-SYSTEM-LEVEL
-      iwslt26dev_comet_partial: 56.6% | ende:44.4% enzh:68.7%
-              iwslt26dev_comet: 89.4% | ende:86.2% enzh:92.6%
-           iwslt26dev_speechqe: 86.0% | ende:78.6% enzh:93.4%
-  iwslt26dev_blaser_2_0_qe_s2t: 76.9% | ende:86.0% enzh:67.7%
-```
+The data follow the format of [human evaluation data from WMT25](https://github.com/wmt-conference/wmt25-general-mt) with an additional `src_audio` pointing to the wav file locally.
 
 ## Baselines
 
@@ -68,3 +50,31 @@ Using speech to text version of [blaser2.0qe](https://huggingface.co/facebook/bl
 ```
 python baselines/blaser.py -i dev.jsonl -o data/output/iwslt26dev_blaser_2_0_qe_s2t.jsonl
 ```
+
+## Meta-evaluation
+
+To evaluate the output of automated metrics, pass it in `-m` to the following script.
+
+```bash
+python3 evaluation -i data/iwslt26/dev.jsonl -m data/output/iwslt26dev_*.jsonl
+```
+
+The results for textual human transcript baselines (IWSLT26 dev) are:
+```
+SEGMENT-LEVEL
+      iwslt26dev_comet_partial: 11.6% | ende:11.3% enzh:12.0%
+              iwslt26dev_comet: 34.6% | ende:32.6% enzh:36.5%
+           iwslt26dev_speechqe: 29.2% | ende:26.6% enzh:31.8%
+  iwslt26dev_blaser_2_0_qe_s2t: 24.4% | ende:22.0% enzh:26.8%
+
+
+SYSTEM-LEVEL
+      iwslt26dev_comet_partial: 56.6% | ende:44.4% enzh:68.7%
+              iwslt26dev_comet: 89.4% | ende:86.2% enzh:92.6%
+           iwslt26dev_speechqe: 86.0% | ende:78.6% enzh:93.4%
+  iwslt26dev_blaser_2_0_qe_s2t: 76.9% | ende:86.0% enzh:67.7%
+```
+
+## Reproducing the IWSLT findings
+
+Run `scripts/30-metaevaluate.py` interactively.

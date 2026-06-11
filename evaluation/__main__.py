@@ -4,7 +4,7 @@ import json
 import statistics
 import numpy as np
 import scipy.stats
-import subset2evaluate.evaluate
+import subset2evaluate.evaluate # type: ignore
 
 args = argparse.ArgumentParser()
 args.add_argument("-i", "--input", type=str, required=True)
@@ -44,7 +44,7 @@ def segment_level(data_lang):
             [line["score"] for line in doc],
             [line["score_pred"] for line in doc],
             variant="b",
-        ).correlation
+        ).correlation # type: ignore
         for doc in docs.values()
         if len(doc) >= 2
     ]
