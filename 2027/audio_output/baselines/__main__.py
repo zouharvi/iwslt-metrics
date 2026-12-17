@@ -1,10 +1,12 @@
 import utmos
+import pragmatic
 import argparse
 import json
 import os
 
 methods = {
     'utmos' : utmos,
+    'pragmatic' : pragmatic,
 }
 
 args = argparse.ArgumentParser()
