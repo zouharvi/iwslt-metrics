@@ -40,6 +40,13 @@ tar -xzf DRAL-16kHz.tgz DRAL16kHz/fragments-short
 python3 baselines/train_pragmatic.py --dral <path>/DRAL16kHz/fragments-short -o <path>/pragmatic_es_en.pt
 ```
 
+Use the following commands to get the TOPI evaluation data and run the baseline:
+
+```
+python3 scripts/hf_to_jsonl.py -c topi -s dev -o <somewhere>/hf_data
+python3 baselines -m pragmatic -i <somewhere>/hf_data/topi/dev.jsonl -o <somewhere>/out/pragmatic_topi_hf.txt
+```
+
 Citations:
 
 Ward, Segura, Ceballos & Marco, "Towards a general-purpose model of perceived pragmatic similarity", [Interspeech 2024](https://www.isca-archive.org/interspeech_2024/ward24_interspeech.html)
