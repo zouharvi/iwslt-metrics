@@ -18,7 +18,7 @@ This outputs one score per line, which is the submission format.  Audio paths in
 
 A predictor for general speech synthesis quality.  The input is one audio sample, and the output is a score from 1-5.  The source audio is not used and the translation quality is not evaluated.  Specifically this is the UTMOS22 strong learner loaded through [tarepan's SpeechMOS](https://github.com/tarepan/SpeechMOS).
 
-UTMOS was trained on BVCC, which is one of the training datasets for this task as well.  BVCC is English synthesized speech only, so it may not generalize well to other languages.
+UTMOS was trained on BVCC, which is one of the training datasets for this task as well.  BVCC is English synthesized and natural speech only, so it may not generalize well to other languages.  BVCC audio was also downsampled to 16kHz and volume-normalized to −26 dBov using sv56.  The UTMOS code downsamples automatically, but unnormalized audio may be "out of domain" for UTMOS.  The BVCC data downloader script in the HuggingFace repository downloads and runs scripts which do sv56 normalization so see that for an example.
 
 Citation: Saeki et al., "UTMOS: UTokyo-SaruLab System for VoiceMOS Challenge 2022", [Interspeech 2022](https://www.isca-archive.org/interspeech_2022/saeki22c_interspeech.html)
 
